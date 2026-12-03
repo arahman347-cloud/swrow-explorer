@@ -2,7 +2,11 @@
 // Loads real street segments from data/manhattan_streets.geojson
 // (built by scripts/build_geojson.py) and shows their widths on click.
 
-const DATA_URL = "manhattan_streets.geojson?v=2";
+// Works whether the data file is in the main folder or in a data/ folder
+const DATA_URLS = [
+  "manhattan_streets.geojson?v=3",
+  "data/manhattan_streets.geojson?v=3"
+];
 const FT_TO_M = 0.3048;
 const MAX_CLICK_DISTANCE_M = 40;    // how close a map click must be to a street
 const SEARCH_COOLDOWN_MS = 1500;    // Nominatim allows at most 1 request per second
@@ -127,8 +131,12 @@ async function loadStreetData() {
   setStatus("Loading street data...");
 
   try {
-    const response = await fetch(DATA_URL, { cache: "no-cache" });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    let response = null;
+    for (const url of DATA_URLS) {
+      response = await fetch(url, { cache: "no-cache" });
+      if (response.ok) break;
+    }
+    if (!response || !response.ok) throw new Error("manhattan_streets.geojson not found");
     const data = await response.json();
 
     streetLayer = L.geoJSON(data, {
