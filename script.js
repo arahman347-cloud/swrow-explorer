@@ -2,7 +2,7 @@
 // Loads real street segments from data/manhattan_streets.geojson
 // (built by scripts/build_geojson.py) and shows their widths on click.
 
-const DATA_URL = "data/manhattan_streets.geojson?v=2";
+const DATA_URL = "manhattan_streets.geojson?v=2";
 const FT_TO_M = 0.3048;
 const MAX_CLICK_DISTANCE_M = 40;    // how close a map click must be to a street
 const SEARCH_COOLDOWN_MS = 1500;    // Nominatim allows at most 1 request per second
